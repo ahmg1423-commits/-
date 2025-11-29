@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>الرياضيات - ابتدائية صفوة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">صفوة</div>
+    <div>
+      <h1>الرياضيات</h1>
+      <p class="muted">تمارين تفاعلية لتعزيز الحساب والمنطق</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <a href="index.html" class="nav-btn">الرئيسية</a>
+  <a href="arabic.html" class="nav-btn">اللغة العربية</a>
+  <a href="math.html" class="nav-btn active">الرياضيات</a>
+  <a href="science.html" class="nav-btn">العلوم</a>
+</nav>
+
+<main class="container">
+
+  <section class="card">
+    <h2>تمارين جمع سريعة</h2>
+    <div class="quiz" data-correct="8">
+      <p>ما حاصل 5 + 3 ؟</p>
+      <div class="row wrap">
+        <button class="option" onclick="handleMath(this)">6</button>
+        <button class="option" onclick="handleMath(this)">8</button>
+        <button class="option" onclick="handleMath(this)">9</button>
+      </div>
+    </div>
+    <p id="math-feedback" class="feedback"></p>
+  </section>
+
+
+  <section class="card">
+    <h2>تمارين حسابية إضافية</h2>
+    <ul class="quiz-list">
+
+      <li>
+        <strong>1. اختيار متعدد (ضرب):</strong>
+        <p>ما هو ناتج ضرب 6 × 7 ؟</p>
+        <div class="row">
+          <button class="option" onclick="math_q1(this)">36</button>
+          <button class="option" onclick="math_q1(this)">42</button>
+          <button class="option" onclick="math_q1(this)">49</button>
+        </div>
+        <p id="math_q1_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>2. سؤال صح/خطأ:</strong>
+        <p>العملية التالية صحيحة: 15 + 6 = 22</p>
+        <div class="row">
+          <button class="option" onclick="math_q2(true)">صح</button>
+          <button class="option" onclick="math_q2(false)">خطأ</button>
+        </div>
+        <p id="math_q2_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>3. إكمال الفراغ:</strong>
+        <p>أكمل المعادلة: 12 + __ = 20</p>
+        <input id="math_q3" class="input" placeholder="اكتب الرقم هنا..."/><button class="btn" onclick="math_q3_check()">تحقق</button>
+        <p id="math_q3_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>4. مسألة لفظية:</strong>
+        <p>لدى محمد 3 علب، وفي كل علبة 8 أقلام. كم عدد الأقلام الإجمالي؟</p>
+        <input id="math_q4" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="math_q4_check()">تحقق</button>
+        <p id="math_q4_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>5. نشاط رسم بياني:</strong>
+        <p>اطلب من الطالب رسم الأعمدة البيانية لعدد التفاح والبرتقال في الثلاجة (نشاط عملي)</p>
+      </li>
+
+      <li>
+        <strong>6. لغز منطقي:</strong>
+        <p>الساعة الآن 5:30 مساءً. بعد ساعتين، كم ستكون الساعة؟ (الإجابة بصيغة 7:30)</p>
+        <input id="math_q6" class="input" placeholder="اكتب الوقت هنا..."/><button class="btn" onclick="math_q6_check()">تحقق</button>
+        <p id="math_q6_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>7. ضرب متدرج (اختيار):</strong>
+        <p>ما هو ناتج 3 × 4 ؟</p>
+        <div class="row">
+          <button class="option" onclick="math_q7(this)">9</button>
+          <button class="option" onclick="math_q7(this)">12</button>
+          <button class="option" onclick="math_q7(this)">15</button>
+        </div>
+        <p id="math_q7_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>8. قسمة بسيطة:</strong>
+        <p>ما هو ناتج 20 ÷ 5 ؟</p>
+        <input id="math_q8" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="math_q8_check()">تحقق</button>
+        <p id="math_q8_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>9. نشاط هندسي (عملي):</strong>
+        <p>اطلب من الطالب رسم دائرة ومربع وتسمية الأشكال.</p>
+      </li>
+
+      <li>
+        <strong>10. مشكلة تطبيقية:</strong>
+        <p>إذا كانت سيارة تسير بسرعة 60 كم/ساعة، فكم ساعة تحتاج لقطع مسافة 180 كم؟</p>
+        <input id="math_q10" class="input" placeholder="اكتب عدد الساعات..."/><button class="btn" onclick="math_q10_check()">تحقق</button>
+        <p id="math_q10_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>11. تمرين (جمع كبير):</strong>
+        <p>ما حاصل 25 + 17 ؟</p>
+        <input id="math_q11" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="math_q11_check()">تحقق</button>
+        <p id="math_q11_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>12. عدد أولي (اختيار):</strong>
+        <p>أي من الأعداد التالية هو عدد أولي؟ (يقبل القسمة على نفسه وعلى واحد فقط)</p>
+        <div class="row">
+          <button class="option" onclick="math_q12(this)">10</button>
+          <button class="option" onclick="math_q12(this)">17</button>
+          <button class="option" onclick="math_q12(this)">21</button>
+        </div>
+        <p id="math_q12_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>13. سلسلة أعداد:</strong>
+        <p>أكمل السلسلة: 2، 4، 6، __</p>
+        <input id="math_q13" class="input" placeholder="اكتب الرقم التالي..."/><button class="btn" onclick="math_q13_check()">تحقق</button>
+        <p id="math_q13_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>14. تحويل وحدات:</strong>
+        <p>كم كيلومتر في 1000 متر؟</p>
+        <input id="math_q14" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="math_q14_check()">تحقق</button>
+        <p id="math_q14_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>15. لغز رياضي:</strong>
+        <p>ما العدد الذي إذا ضربته في 2 ثم أضفت 3 تحصل على 11؟</p>
+        <input id="math_q15" class="input" placeholder="اكتب العدد هنا..."/><button class="btn" onclick="math_q15_check()">تحقق</button>
+        <p id="math_q15_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>16. نشاط مقياس (تخيل)</strong>
+        <p>قارن طول كتابين واكتب أيهما أطول ولماذا (نشاط عملي)</p>
+      </li>
+
+      <li>
+        <strong>17. اختبار سرعة حسابية</strong>
+        <p>اطلب من الطالب حل 5 جمعات في دقيقة (نشاط المعلم)</p>
+      </li>
+
+      <li>
+        <strong>18. معادلات بسيطة</strong>
+        <p>حل: x + 5 = 12</p>
+        <input id="math_q18" class="input" placeholder="اكتب قيمة x هنا..."/><button class="btn" onclick="math_q18_check()">تحقق</button>
+        <p id="math_q18_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>19. محيط مربع</strong>
+        <p>ما هو محيط مربع طول ضلعه 4 سم؟</p>
+        <input id="math_q19" class="input" placeholder="اكتب المحيط هنا..."/><button class="btn" onclick="math_q19_check()">تحقق</button>
+        <p id="math_q19_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>20. نشاط قياس (عملي):</strong>
+        <p>اطلب من الطالب قياس ارتفاعه ووزنه وتدوينهما.</p>
+      </li>
+    </ul>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>العلوم - ابتدائية صفوة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">صفوة</div>
+    <div>
+      <h1>العلوم</h1>
+      <p class="muted">تجارب آمنة وأنشطة استكشافية</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <a href="index.html" class="nav-btn">الرئيسية</a>
+  <a href="arabic.html" class="nav-btn">اللغة العربية</a>
+  <a href="math.html" class="nav-btn">الرياضيات</a>
+  <a href="science.html" class="nav-btn active">العلوم</a>
+</nav>
+
+<main class="container">
+
+  <section class="card">
+    <h2>الحواس الخمس — اختبر نفسك</h2>
+    <div>
+      <p>اختر الحاسة المناسبة: <strong>نشم الزهرة بـ ...</strong></p>
+      <div class="row">
+        <button class="option" onclick="handleScience(this)">العين</button>
+        <button class="option" onclick="handleScience(this)">الأنف</button>
+        <button class="option" onclick="handleScience(this)">الأذن</button>
+      </div>
+      <p id="science-feedback" class="feedback"></p>
+    </div>
+  </section>
+
+
+  <section class="card">
+    <h2>أنشطة علمية إضافية</h2>
+    <ul class="quiz-list">
+      
+      <li>
+        <strong>1. اختيار متعدد (تصنيف الكائنات):</strong>
+        <p>أي من الكائنات التالية هو نبات؟</p>
+        <div class="row">
+          <button class="option" onclick="sci_q1(this)">قطة</button>
+          <button class="option" onclick="sci_q1(this)">طائر</button>
+          <button class="option" onclick="sci_q1(this)">نخلة</button>
+        </div>
+        <p id="sci_q1_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>2. سؤال صح/خطأ (المادة):</strong>
+        <p>الماء في درجة حرارة الغرفة يكون سائلاً.</p>
+        <div class="row">
+          <button class="option" onclick="sci_q2(true)">صح</button>
+          <button class="option" onclick="sci_q2(false)">خطأ</button>
+        </div>
+        <p id="sci_q2_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>3. تجربة افتراضية (الطفو والغرق):</strong>
+        <p>ماذا يحدث إذا وضعت قطعة خشب وحجر في الماء؟ (اذكر لكل منهما)</p>
+        <input id="sci_q3" class="input" placeholder="اكتب توقعاتك هنا..."/><button class="btn" onclick="sci_q3_check()">تحقق</button>
+        <p id="sci_q3_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>4. سحب وإفلات (تصنيف الكائنات 2):</strong>
+        <p>صنّف الكلمات التالية إلى حيوانات ونباتات:</p>
+        <div class="drag-area">
+          <div class="draggables">
+            <div class="draggable">نسر</div>
+            <div class="draggable">شجرة</div>
+            <div class="draggable">سمكة</div>
+            <div class="draggable">عشب</div>
+          </div>
+          <div class="zones">
+            <div class="zone" data-type="animals">حيوانات</div>
+            <div class="zone" data-type="plants">نباتات</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="sci_checkDrag()">تحقق التصنيف</button>
+        </div>
+        <p id="sci_drag_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>5. سؤال قصير (جهاز التنفس):</strong>
+        <p>ما هو الجزء في جسم الإنسان الذي نستخدمه للتنفس؟</p>
+        <input id="sci_q5" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="sci_q5_check()">تحقق</button>
+        <p id="sci_q5_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>6. لغز علمي:</strong>
+        <p>شيء يأتي بعد الليل وقبل الظهر، ويمنحنا الدفء والنور. ما هو؟</p>
+        <input id="sci_q6" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="sci_q6_check()">تحقق</button>
+        <p id="sci_q6_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>7. نشاط قياس (تغير الطقس)</strong>
+        <p>لاحظ درجة حرارة الجو في الصباح والمساء ودوّن ملاحظاتك.</p>
+        <input id="sci_q7" class="input" placeholder="اكتب الملاحظة هنا..."/><button class="btn" onclick="sci_q7_check()">تحقق</button>
+        <p id="sci_q7_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>8. مفاهيم (حواس):</strong>
+        <p>نشم الزهرة بـ ...</p>
+        <div class="row">
+          <button class="option" onclick="sci_q8(this)">اللسان</button>
+          <button class="option" onclick="sci_q8(this)">الأنف</button>
+          <button class="option" onclick="sci_q8(this)">الجلد</button>
+        </div>
+        <p id="sci_q8_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>9. نشاط رسم (بيئات):</strong>
+        <p>اطلب من الطالب رسم بيئة بحرية وبيئة صحراوية.</p>
+      </li>
+
+      <li>
+        <strong>10. تجربة افتراضية (المواد):</strong>
+        <p>ماذا يحدث للملح إذا وضعته في كوب من الماء وحرّكته؟</p>
+        <input id="sci_q10" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="sci_q10_check()">تحقق</button>
+        <p id="sci_q10_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>11. نشاط مطابقة:</strong>
+        <p>اطلب من الطالب مطابقة الصورة بصوتها (ذهنياً: الكلب ينبح، القط يموء).</p>
+      </li>
+
+      <li>
+        <strong>12. تعريفات بسيطة:</strong>
+        <p>ماذا تعني كلمة "نبات"؟ اشرح.</p>
+        <input id="sci_q12" class="input" placeholder="اكتب شرحك هنا..."/><button class="btn" onclick="sci_q12_check()">تحقق</button>
+        <p id="sci_q12_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>13. نشاط رسم (دورة الماء)</strong>
+        <p>اطلب من الطالب رسم دورة الماء (نشاط عملي).</p>
+      </li>
+
+      <li>
+        <strong>14. سؤال صح/خطأ (أخرى)</strong>
+        <p>الزرافة من الحيوانات البحرية.</p>
+        <div class="row">
+          <button class="option" onclick="sci_q14(true)">صح</button>
+          <button class="option" onclick="sci_q14(false)">خطأ</button>
+        </div>
+        <p id="sci_q14_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>15. نشاط مفردات علمية</strong>
+        <p>اكتب كلمة تعني "جسم حي".</p>
+        <input id="sci_q15" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="sci_q15_check()">تحقق</button>
+        <p id="sci_q15_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>16. مهمة مشاهدات</strong>
+        <p>اطلب من الطلاب مراقبة نمو نبات لمدة أسبوع وتدوين الملاحظات.</p>
+      </li>
+
+      <li>
+        <strong>17. نشاط رسم (أجزاء النبات)</strong>
+        <p>ارسم الورق، الجذور، الساق، والزهرة ثم سميهم.</p>
+      </li>
+
+      <li>
+        <strong>18. اختبار سريع</strong>
+        <p>ما هو أسرع حيوان بري؟ (الإجابة: الفهد)</p>
+      </li>
+
+      <li>
+        <strong>19. تمرين تطبيقي</strong>
+        <p>اذكر ثلاث طرق يمكننا بها المحافظة على الماء.</p>
+        <input id="sci_q19" class="input" placeholder="اكتب الإجابات هنا..."/><button class="btn" onclick="sci_q19_check()">تحقق</button>
+        <p id="sci_q19_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>20. نشاط جماعي:</strong>
+        <p>ناقش مع زميلك أهمية الشمس للنباتات.</p>
+      </li>
+
+    </ul>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>

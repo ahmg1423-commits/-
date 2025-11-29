@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>اللغة العربية - ابتدائية صفوة</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="brand">
+    <div class="logo">صفوة</div>
+    <div>
+      <h1>اللغة العربية</h1>
+      <p class="muted">أنشطة قراءة وكتابة وتدريبات تفاعلية</p>
+    </div>
+  </div>
+</header>
+
+<nav class="main-nav">
+  <a href="index.html" class="nav-btn">الرئيسية</a>
+  <a href="arabic.html" class="nav-btn active">اللغة العربية</a>
+  <a href="math.html" class="nav-btn">الرياضيات</a>
+  <a href="science.html" class="nav-btn">العلوم</a>
+</nav>
+
+<main class="container">
+
+  <section class="card">
+    <h2>نشاط 1 — كوّن جملة مفيدة</h2>
+    <p>الكلمات: <strong>ملعب – ذهب – خالد – إلى</strong></p>
+    <input id="arabic-assemble" class="input" placeholder="اكتب الجملة هنا..." />
+    <div class="row">
+      <button class="btn" onclick="checkAssemble()">تحقق</button>
+      <button class="btn ghost" onclick="document.getElementById('arabic-assemble').value='ذهب خالد إلى الملعب.'">أعرض مثال</button>
+    </div>
+    <p id="arabic-assemble-feedback" class="feedback"></p>
+  </section>
+
+  <section class="card">
+    <h2>نشاط 2 — فهم مقروء (اختيار)</h2>
+    <p>اقرأ الجملة: <em>ذهب عليّ إلى الحديقة ولعب مع أصدقائه.</em></p>
+    <p>أين ذهب عليّ؟</p>
+    <div class="quiz" data-correct="إلى الحديقة">
+      <div class="row wrap">
+        <button class="option" onclick="handleQuiz(this)">إلى السوق</button>
+        <button class="option" onclick="handleQuiz(this)">إلى المدرسة</button>
+        <button class="option" onclick="handleQuiz(this)">إلى الحديقة</button>
+      </div>
+    </div>
+    <p id="arabic-quiz-feedback" class="feedback"></p>
+  </section>
+
+  <section class="card">
+    <h2>نشاط 3 — تصنيف (سحب وإفلات)</h2>
+    <p>اسحب الكلمات إلى العمود الصحيح: حيوان أو نبات</p>
+    <div class="drag-area">
+      <div class="draggables">
+        <div class="draggable">قطة</div>
+        <div class="draggable">شجرة</div>
+        <div class="draggable">حصان</div>
+        <div class="draggable">وردة</div>
+      </div>
+      <div class="zones">
+        <div class="zone" data-type="animals">حيوانات</div>
+        <div class="zone" data-type="plants">نباتات</div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn" onclick="checkDragArabic()">تحقق التصنيف</button>
+    </div>
+    <p id="drag-feedback" class="feedback"></p>
+  </section>
+
+
+  <section class="card">
+    <h2>أنشطة لغوية إضافية</h2>
+    <ul class="quiz-list">
+      
+      <li>
+        <strong>1. اختيار متعدد (نحو):</strong>
+        <p>اختر الفعل الماضي المناسب للجملة: "الولد __ الكرة بسرعة"</p>
+        <div class="row">
+           <button class="option" onclick="arabic_q1(this)">يركض</button>
+          <button class="option" onclick="arabic_q1(this)">ركض</button>
+          <button class="option" onclick="arabic_q1(this)">سيركض</button>
+        </div>
+        <p id="arabic_q1_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>2. سؤال صح/خطأ (نحو):</strong>
+        <p>الجملة التالية صحيحة نحوياً: "هذا محمدٍ"</p>
+        <div class="row">
+          <button class="option" onclick="arabic_q2(true)">صح</button>
+          <button class="option" onclick="arabic_q2(false)">خطأ</button>
+        </div>
+        <p id="arabic_q2_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>3. إكمال الفراغ (مفردات):</strong>
+        <p>السماء اليوم __ والجو جميل.</p>
+        <input id="arabic_q3" class="input" placeholder="اكتب الكلمة الناقصة..."/><button class="btn" onclick="arabic_q3_check()">تحقق</button>
+        <p id="arabic_q3_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>4. فهم مقروء (اختيار):</strong>
+        <p>أكلت فاطمة التفاحة وذهبت بعدها إلى المدرسة. من الذي أكل التفاحة؟</p>
+        <div class="row">
+          <button class="option" onclick="arabic_q4(this)">الأم</button>
+          <button class="option" onclick="arabic_q4(this)">فاطمة</button>
+          <button class="option" onclick="arabic_q4(this)">المعلم</button>
+        </div>
+        <p id="arabic_q4_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>5. سحب وإفلات (تصنيف):</strong>
+        <p>صنّف الكلمات التالية إلى حيوانات ونباتات:</p>
+        <div class="drag-area">
+          <div class="draggables">
+            <div class="draggable">وردة</div>
+            <div class="draggable">سمكة</div>
+            <div class="draggable">قطة</div>
+            <div class="draggable">شجرة</div>
+          </div>
+          <div class="zones">
+            <div class="zone" data-type="animals">حيوانات</div>
+            <div class="zone" data-type="plants">نباتات</div>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn" onclick="arabic_checkDrag()">تحقق التصنيف</button>
+        </div>
+        <p id="arabic_drag_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>6. نشاط وصف الصورة:</strong>
+        <p>شاهد الصورة ووصفها في جملة (نشاط عملي)</p>
+      </li>
+
+      <li>
+        <strong>7. سؤال قصير (حيوان بحري):</strong>
+        <p>اذكر اسم حيوان بحري يبدأ بحرف السين.</p>
+        <input id="arabic_q7" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="arabic_q7_check()">تحقق</button>
+        <p id="arabic_q7_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>8. ترتيب حروف (لعبة):</strong>
+        <p>رتّب الحروف: (ك، ب، ت، م) لتكوين كلمة مفيدة.</p>
+        <input id="arabic_q8" class="input" placeholder="اكتب الكلمة هنا..."/><button class="btn" onclick="arabic_q8_check()">تحقق</button>
+        <p id="arabic_q8_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>9. إكمال كلمة بحرف واحد:</strong>
+        <p>أكمل الكلمة التالية بحرف مناسب: (مـ __ ـرسة)</p>
+        <input id="arabic_q9" class="input" maxlength="1" style="width:50px; text-align:center;"/><button class="btn" onclick="arabic_q9_check()">تحقق</button>
+        <p id="arabic_q9_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>10. لغز:</strong>
+        <p>شيء يكتب ولا يتكلم، وله ألوان كثيرة. ما هو؟</p>
+        <input id="arabic_q10" class="input" placeholder="اكتب الإجابة هنا..."/><button class="btn" onclick="arabic_q10_check()">تحقق</button>
+        <p id="arabic_q10_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>11. مفردات (مرادف):</strong>
+        <p>ما مرادف كلمة "سعيد"؟</p>
+        <div class="row">
+          <button class="option" onclick="arabic_q11(this)">حزين</button>
+          <button class="option" onclick="arabic_q11(this)">غاضب</button>
+          <button class="option" onclick="arabic_q11(this)">مسرور</button>
+        </div>
+        <p id="arabic_q11_fb" class="feedback"></p>
+      </li>
+      
+      <li>
+        <strong>12. سؤال صح/خطأ (نحو 2):</strong>
+        <p>الجملة التالية صحيحة نحوياً: "الولد يذهبون إلى المدرسة"</p>
+        <div class="row">
+          <button class="option" onclick="arabic_q12(true)">صح</button>
+          <button class="option" onclick="arabic_q12(false)">خطأ</button>
+        </div>
+        <p id="arabic_q12_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>13. إكمال جملة (مفتوح):</strong>
+        <p>أكمل الجملة: أنا أحب __ لأنها تعلمني.</p>
+        <input id="arabic_q13" class="input" placeholder="أكمل الجملة..."/><button class="btn" onclick="arabic_q13_check()">تحقق</button>
+        <p id="arabic_q13_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>14. نشاط ترتيب الجمل</strong>
+        <p>رتّب الجمل التالية لتكوين قصة قصيرة (ذهنياً أو على ورق):</p>
+        <p>وصل، ذهب، لعب</p>
+        <p class="small">مثال للمعلم: "ذهب عليّ إلى الحديقة ثم لعب وبعدها وصل إلى البيت"</p>
+      </li>
+
+      <li>
+        <strong>15. اختبار سرعة (قراءة)</strong>
+        <p>اطلب من الطالب قراءة الجملة بصوت مسموع وقياس الوقت (نشاط للمعلم)</p>
+      </li>
+
+      <li>
+        <strong>16. ركن الإملاء</strong>
+        <p>اكتب الكلمة التالية من الاستماع (المعلم يقرأ): "مكتبة"</p>
+      </li>
+
+      <li>
+        <strong>17. وصل بين مرادف ومضاد</strong>
+        <p>اختر مرادف كلمة "كبير" ومضاد كلمة "سريع" (ذكرها ذهنياً)</p>
+      </li>
+
+      <li>
+        <strong>18. سؤال تفكير (مفتوح)</strong>
+        <p>لماذا نذهب إلى المدرسة؟ اكتب جملتين.</p>
+        <input id="arabic_q18" class="input" placeholder="اكتب إجابتك هنا..." />
+        <button class="btn" onclick="arabic_q18_check()">تحقق</button>
+        <p id="arabic_q18_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>19. جمع كلمة:</strong>
+        <p>ما جمع كلمة "كتاب"؟</p>
+        <input id="arabic_q19" class="input" placeholder="اكتب الجمع هنا..."/><button class="btn" onclick="arabic_q19_check()">تحقق</button>
+        <p id="arabic_q19_fb" class="feedback"></p>
+      </li>
+
+      <li>
+        <strong>20. نشاط كتابة (قصة قصيرة)</strong>
+        <p>اطلب من الطالب كتابة قصة قصيرة لا تتجاوز 5 جمل.</p>
+      </li>
+
+    </ul>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
